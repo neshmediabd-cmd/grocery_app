@@ -21,9 +21,14 @@ jobs:
       - name: Create Android platform files
         run: flutter create --platforms=android --project-name grocery_app --org com.freshbasket .
       - run: flutter pub get
-      - name: Build release APK
-        run: flutter build apk --release
+      - name: Build APKs
+        run: |
+          flutter build apk --debug
+          cp build/app/outputs/flutter-apk/app-debug.apk build/debug.apk
+          flutter build apk --release --split-per-abi
       - uses: actions/upload-artifact@v4
         with:
-          name: fresh-basket-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          name: fresh-basket-apks
+          path: |
+            build/debug.apk
+            build/app/outputs/flutter-apk/*-release.apk
